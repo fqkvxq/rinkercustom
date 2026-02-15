@@ -1,4 +1,5 @@
 <?php
+
 /**
  * User: yayoi
  * Date: 2018/02/11
@@ -9,6 +10,19 @@ require_once dirname(__FILE__) . '/lib/paapiv5.php';
 
 class Yyi_Rinker_Plugin extends Yyi_Rinker_Abstract_Base
 {
+	// URL関連
+	public $script_admin_rinker_url;
+	public $arrow_right_img_url;
+	public $arrow_left_img_url;
+
+	// もしもアフィリエイトID
+	public $moshimo_amazon_id;
+	public $moshimo_yahoo_id;
+	public $moshimo_rakuten_id;
+
+	// その他の設定
+	public $is_some_images;
+	public $rakuten_application_id;
 
 	public $admin_style_css_url = '';
 	public $style_css_ur = '';
@@ -202,7 +216,6 @@ class Yyi_Rinker_Plugin extends Yyi_Rinker_Abstract_Base
 
 		//shop_typ 設定
 		$this->shop_types();
-
 	}
 
 	/**
@@ -2774,7 +2787,6 @@ ORDER BY {$wpdb->posts}.ID ASC", $values));
 		$datas = $this->get_xml_from_amazon_api($endpoint, $infos);
 
 		wp_send_json($datas);
-
 	}
 
 	/**
@@ -2800,7 +2812,6 @@ ORDER BY {$wpdb->posts}.ID ASC", $values));
 		$datas = $this->get_xml_from_amazon_api($endpoint, $infos);
 
 		wp_send_json($datas);
-
 	}
 
 	/**
@@ -2869,10 +2880,7 @@ ORDER BY {$wpdb->posts}.ID ASC", $values));
 		]);
 	}
 
-	private function rakuten_application_id()
-	{
-
-	}
+	private function rakuten_application_id() {}
 
 	/**
 	 * 楽天APIから商品データを取得
@@ -3497,7 +3505,6 @@ ORDER BY {$wpdb->posts}.ID ASC", $values));
 			} else {
 				$meta_datas['rakuten_url'] = $this->generate_rakuten_link_with_aid($original_url, $post_id);
 			}
-
 		}
 		//Yahooボタン用URL
 		$original_url = $this->array_get($meta_datas, 'original_yahoo_url', '');
@@ -3922,7 +3929,6 @@ ORDER BY {$wpdb->posts}.ID ASC", $values));
 				update_option($this->option_column_name($key), $value);
 			}
 			add_action($this->add_prefix('admin_notices'), array($this, 'updated_message'));
-
 		} else {
 			foreach ($this->option_params as $key => $v) {
 				$value = get_option($this->option_column_name($key));
@@ -4001,10 +4007,7 @@ ORDER BY {$wpdb->posts}.ID ASC", $values));
 		];
 	}
 
-	public function init()
-	{
-
-	}
+	public function init() {}
 
 	/**
 	 * ショートコード統一管理画面のメニューを追加
@@ -4420,7 +4423,7 @@ ORDER BY {$wpdb->posts}.ID ASC", $values));
 		$h2_count = get_post_meta($post->ID, self::POST_RINKER_H2_COUNT, true) ?: 1;
 		$is_end_enabled = get_post_meta($post->ID, self::POST_RINKER_END_ENABLED, true);
 		$is_h2_skip_first = get_post_meta($post->ID, self::POST_RINKER_H2_SKIP_FIRST, true);
-		?>
+?>
 		<p>
 			<label for="yyi_rinker_post_shortcode">ショートコード</label><br>
 			<input type="text" id="yyi_rinker_post_shortcode" name="<?php echo self::POST_RINKER_SHORTCODE; ?>"
@@ -4454,7 +4457,7 @@ ORDER BY {$wpdb->posts}.ID ASC", $values));
 		<p class="description">
 			設定すると、グローバル設定より優先されます。
 		</p>
-		<?php
+<?php
 	}
 
 	/**
@@ -4631,7 +4634,6 @@ class Yyi_Rinker_Plugin_Gutenberg extends Yyi_Rinker_Abstract_Base
 					$templates = $this->get_templates();
 					$response = new WP_REST_Response($templates);
 					return $response;
-
 				},
 				'permission_callback' => function () {
 					return current_user_can('edit_posts');
@@ -4661,7 +4663,6 @@ class Yyi_Rinker_Plugin_Gutenberg extends Yyi_Rinker_Abstract_Base
 					}
 					$response = new WP_REST_Response($templates);
 					return $response;
-
 				},
 				'permission_callback' => function () {
 					return current_user_can('edit_posts');
@@ -4725,8 +4726,7 @@ class Yyi_Rinker_Plugin_Gutenberg extends Yyi_Rinker_Abstract_Base
 				'methods' => WP_REST_Server::READABLE,
 				'callback' => function (WP_REST_Request $request) {
 					$load_template_id = $this->get_load_template_id();
-					$response = new WP_REST_Response($load_template_id);
-					;
+					$response = new WP_REST_Response($load_template_id);;
 					return $response;
 				},
 				'permission_callback' => function () {
@@ -5057,4 +5057,3 @@ ul.yyi-rinker-links a.yyi-rinker-link:hover {
     }
 }';
 }
-
